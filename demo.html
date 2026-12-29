@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo — Enchanted Forest Countdown 2027</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020514}
+body{display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif}
+.screen{position:relative;width:min(100vw,177.7778vh);height:min(100vh,56.25vw);aspect-ratio:16/9;overflow:hidden;background:#030719}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s ease}.scene.active{opacity:1;visibility:visible}
+.scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.count-title{position:absolute;left:42%;top:51%;width:36%;text-align:center;color:#ffdf91;font-style:italic;font-size:clamp(18px,2.7vw,42px);text-shadow:0 0 9px #ffb93f,0 0 22px rgba(255,179,65,.65)}
+.poster-count{position:absolute;left:32.4%;top:58.9%;width:56.3%;height:19.5%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.45%;align-items:stretch}
+.unit{border:1px solid rgba(236,193,111,.8);border-radius:clamp(9px,1.15vw,18px);background:linear-gradient(145deg,rgba(17,12,37,.94),rgba(5,6,25,.96));box-shadow:inset 0 0 18px rgba(176,105,255,.1),0 0 13px rgba(245,180,84,.12);display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0}
+.value{font:600 clamp(24px,3.6vw,60px)/1 Georgia,serif;color:#ffe7a8;text-shadow:0 0 8px #ffd36d,0 0 22px rgba(255,181,61,.68);font-variant-numeric:tabular-nums}
+.unit small{font:clamp(7px,.85vw,13px)/1.2 Arial,sans-serif;letter-spacing:.14em;color:#fff4dc;margin-top:clamp(6px,.8vw,12px)}
+.circle-wrap{position:absolute;inset:0;display:grid;place-items:center}
+.circle{width:min(36vw,64vh);height:min(36vw,64vh);max-width:610px;max-height:610px;min-width:230px;min-height:230px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:radial-gradient(circle at 38% 28%,rgba(49,27,68,.93),rgba(5,7,27,.97) 72%);border:2px solid rgba(255,222,157,.95);box-shadow:0 0 0 8px rgba(255,215,140,.08),inset 0 0 38px rgba(185,112,255,.2),0 0 38px rgba(255,195,96,.4),0 0 100px rgba(145,72,255,.22)}
+.circle:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,221,157,.42);border-radius:50%}
+.circle .label{font-size:clamp(12px,1.6vw,23px);letter-spacing:.22em;color:#f6dfb1;margin-bottom:clamp(8px,1.4vw,20px);text-shadow:0 0 12px rgba(255,208,119,.6)}
+.circle .value{font-size:clamp(90px,15vw,220px);line-height:.95}
+.circle .unitname{font:clamp(10px,1.2vw,17px) Arial,sans-serif;letter-spacing:.3em;color:#fff0d5;margin-top:clamp(10px,1.6vw,22px)}
+.newyear{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:4%;font-size:clamp(48px,9vw,138px);line-height:1.12;font-weight:bold;letter-spacing:.035em;color:#ffedb2;text-shadow:0 0 8px #fff0bb,0 0 24px #ffc45a,0 0 55px rgba(255,169,55,.9),0 0 100px rgba(255,190,85,.55);animation:glow 2.2s ease-in-out infinite alternate}
+.sparkles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,232,171,.9) 1px,transparent 2px),radial-gradient(circle,rgba(190,130,255,.75) 1px,transparent 2px);background-size:97px 113px,151px 137px;background-position:0 0,40px 30px;opacity:.35;animation:drift 8s linear infinite}
+@keyframes glow{to{transform:scale(1.025);filter:brightness(1.18)}}@keyframes drift{to{background-position:97px 113px,191px 167px}}
+.sim{position:absolute;z-index:10;right:1.2%;top:1.2%;border:1px solid rgba(255,220,160,.8);border-radius:30px;background:rgba(12,8,30,.82);color:#ffedc4;padding:10px 18px;font:clamp(10px,1vw,15px) Arial,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+@media(max-aspect-ratio:1/1){.poster-count{left:29%;width:68%;top:59%;height:18%;gap:1.2%}.count-title{left:34%;width:58%;top:51%;font-size:4vw}.circle{width:58vw;height:58vw;min-width:0;min-height:0}.circle .value{font-size:22vw}.newyear{font-size:11vw}}
+</style></head>
+<body><main class="screen">
+<section class="scene active" id="poster">
+<img src="poster-background.png" alt="">
+<div class="count-title">New Year Countdown</div>
+<div class="poster-count">
+<div class="unit"><span class="value" id="days">00</span><small>DAYS</small></div>
+<div class="unit"><span class="value" id="hours">00</span><small>HOURS</small></div>
+<div class="unit"><span class="value" id="minutes">00</span><small>MINUTES</small></div>
+<div class="unit"><span class="value" id="seconds">00</span><small>SECONDS</small></div>
+</div></section>
+<section class="scene" id="last30"><img src="circle-background.png" alt=""><div class="circle-wrap"><div class="circle"><div class="label">COUNTDOWN</div><div class="value" id="lastSeconds">30</div><div class="unitname">SECONDS</div></div></div></section>
+<section class="scene" id="celebration"><img src="circle-background.png" alt=""><div class="sparkles"></div><div class="newyear">HAPPY NEW YEAR<br>2027</div></section>
+<button class="sim" id="simulate" type="button">Simulasikan 30 detik terakhir</button>
+</main>
+<script>
+const target=new Date('2027-01-01T00:00:00+07:00').getTime();
+const $=id=>document.getElementById(id);let demoEnd=null,mode='poster';
+function show(next){if(mode===next)return;mode=next;['poster','last30','celebration'].forEach(id=>$(id).classList.toggle('active',id===next))}
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+ const now=Date.now(),remaining=Math.max(0,(demoEnd??target)-now);
+ if(remaining<=0){$('lastSeconds').textContent='00';show('celebration');return}
+ if(remaining<=30000){show('last30');$('lastSeconds').textContent=pad(Math.ceil(remaining/1000))}
+ else{show('poster');const t=Math.floor(remaining/1000);$('days').textContent=pad(Math.floor(t/86400));$('hours').textContent=pad(Math.floor(t%86400/3600));$('minutes').textContent=pad(Math.floor(t%3600/60));$('seconds').textContent=pad(t%60)}
+}
+$('simulate').addEventListener('click',()=>{demoEnd=Date.now()+35000;tick()});tick();setInterval(tick,100);
+</script></body></html>
